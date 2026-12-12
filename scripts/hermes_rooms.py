@@ -51,7 +51,7 @@ import time
 import uuid
 
 VERSION = "1.0.0"
-TESTED_ON = "Hermes Agent v1.0.2 (2026.9.24)"
+BUILT_FOR = "Hermes Agent v1.0.2 (2026.9.24)"
 ISSUES_URL = "https://github.com/4ndychu/hermes-team-admin/issues"
 HERMES_DIR = os.path.expanduser("~/.hermes")
 AGENT_ROOT = os.path.join(HERMES_DIR, "hermes-agent")
@@ -127,7 +127,7 @@ class Gateway:
 
 def _unsupported(exc: BaseException) -> None:
     sys.exit(f"BLOCKED: this Hermes build does not have the gateway client this tool uses ({exc}). Nothing was "
-             f"sent. Tested on {TESTED_ON}. Update Hermes, or report your `hermes --version` at {ISSUES_URL}")
+             f"sent. Built for {BUILT_FOR}. Update Hermes, or report your `hermes --version` at {ISSUES_URL}")
 
 
 def require_default_home() -> None:
@@ -520,7 +520,7 @@ def _print_environment() -> None:
             version = lines[0].strip() if lines else "unknown"
         except Exception as exc:  # noqa: BLE001
             version = f"unknown ({type(exc).__name__})"
-    print(f"hermes-team-admin {VERSION} (tested on {TESTED_ON})")
+    print(f"hermes-team-admin {VERSION} (built for {BUILT_FOR})")
     print(f"hermes:       {version}")
     print(f"python:       {sys.version.split()[0]} on {sys.platform}")
 

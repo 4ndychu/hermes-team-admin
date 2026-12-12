@@ -114,5 +114,5 @@ Set `HERMES_TEAM_DIR` to keep the team folder somewhere else.
 - SOUL, memory and skill changes apply to an agent's next new chat. A new agent can be handed work from the main agent's next new chat.
 - During a delete, Hermes may print a warning that the gateway is running and will be stopped. In testing that was the deleted agent's own slot and the main gateway kept running. Run `rooms doctor` after a delete to confirm.
 
-## Tested
-Hermes Agent v1.0.2 (2026.9.24) on macOS 27.2 (Apple silicon), 12 Dec 2026. Linux is untested. Windows without WSL and a Hermes home other than `~/.hermes` are not supported. This skill calls gateway methods Hermes does not document, so a Hermes update can break it: `rooms doctor` tells you, and nothing is sent when it cannot connect.
+## Built for
+Hermes Agent v1.0.2 (2026.9.24) on macOS 27.2 (Apple silicon). The room and agent commands were developed and run live on that setup; this packaged release adds guards and a key policy that are covered by offline tests. Linux is untested. Windows without WSL and a Hermes home other than `~/.hermes` are not supported. This skill calls gateway methods Hermes does not document, so a Hermes update can break it: `rooms doctor` tells you, and nothing is sent when it cannot connect.

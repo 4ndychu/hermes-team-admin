@@ -12,4 +12,4 @@ First release.
 - Guards: stops outside the default Hermes home, refuses unknown agents, refuses to change rooms that have members from another machine.
 - Offline tests in `tests/`.
 
-Tested on Hermes Agent v1.0.2 (2026.9.24), macOS 27.2.
+Developed on Hermes Agent v1.0.2 (2026.9.24), macOS 27.2.

@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-e5484d?style=flat-square&labelColor=16181b">
-  <img alt="Tested on Hermes Agent v1.0.2" src="https://img.shields.io/badge/Hermes_Agent-v1.0.2_tested-ecece8?style=flat-square&labelColor=16181b">
+  <img alt="Built for Hermes Agent v1.0.2" src="https://img.shields.io/badge/Hermes_Agent-v1.0.2-ecece8?style=flat-square&labelColor=16181b">
   <img alt="Platform: macOS" src="https://img.shields.io/badge/platform-macOS-ecece8?style=flat-square&labelColor=16181b">
   <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ecece8?style=flat-square&labelColor=16181b">
   <img alt="Offline tests: 31 passing" src="https://img.shields.io/badge/offline_tests-31_passing-46a758?style=flat-square&labelColor=16181b">
@@ -160,7 +160,8 @@ Every command has `--help`.
 
 | Topic | Details |
 |---|---|
-| Tested | Hermes Agent **v1.0.2 (2026.9.24)** on **macOS 27.2**, Apple silicon, December 2026 |
+| Built on | Hermes Agent **v1.0.2 (2026.9.24)**, **macOS 27.2**, Apple silicon, December 2026. The room and agent commands were developed and run live on this setup. |
+| This release | The same commands, packaged for any Hermes install, with extra guards and a key policy. Those additions are covered by the offline tests and have not had a live run yet. Run `doctor` and the steps under [Verify on your machine](#verify-on-your-machine) first. |
 | Untested | Linux, other Hermes versions |
 | Not supported | Windows without WSL, and a Hermes home that is not `~/.hermes`. The tool checks for this and stops. |
 | Remote bots | A room with members from another machine can be listed and shown. The tool refuses to change its members, because it would drop them. |
