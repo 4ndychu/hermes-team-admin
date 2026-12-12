@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Offline tests
+        run: python -W error -m unittest discover -s tests -v
+      - name: Scripts compile and print their version
+        run: |
+          python -m py_compile scripts/hermes_rooms.py scripts/hermes_agents.py
+          python scripts/hermes_rooms.py --version
+          python scripts/hermes_agents.py --version

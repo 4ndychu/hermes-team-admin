@@ -15,7 +15,7 @@
   <img alt="Built for Hermes Agent v1.0.2" src="https://img.shields.io/badge/Hermes_Agent-v1.0.2-ecece8?style=flat-square&labelColor=16181b">
   <img alt="Platform: macOS" src="https://img.shields.io/badge/platform-macOS-ecece8?style=flat-square&labelColor=16181b">
   <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ecece8?style=flat-square&labelColor=16181b">
-  <img alt="Offline tests: 31 passing" src="https://img.shields.io/badge/offline_tests-31_passing-46a758?style=flat-square&labelColor=16181b">
+  <a href="https://github.com/4ndychu/hermes-team-admin/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/4ndychu/hermes-team-admin/actions/workflows/tests.yml/badge.svg"></a>
 </p>
 
 ---
