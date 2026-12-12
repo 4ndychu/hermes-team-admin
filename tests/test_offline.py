@@ -114,13 +114,13 @@ class Roster(unittest.TestCase):
             os.remove(agents.TEAM_FILE)
 
     def test_add_makes_the_file_then_appends(self):
-        agents.team_add_row("| Researcher (@researcher) | Finds sources | sonnet | `~/x` |")
-        agents.team_add_row("| Writer (@writer) | Drafts | opus | `~/y` |")
+        agents.team_add_row("| Researcher (@researcher) | Finds sources | small-model | `~/x` |")
+        agents.team_add_row("| Editor (@editor) | Drafts | big-model | `~/y` |")
         lines = _read(agents.TEAM_FILE).splitlines()
         self.assertEqual(lines[0], "# Team")
         table = [line for line in lines if line.startswith("|")]
         self.assertEqual(table[:2], agents.TEAM_TABLE_HEAD)
-        self.assertEqual([row.split("(@")[1].split(")")[0] for row in table[2:]], ["researcher", "writer"])
+        self.assertEqual([row.split("(@")[1].split(")")[0] for row in table[2:]], ["researcher", "editor"])
 
     def test_add_to_a_file_with_no_table(self):
         os.makedirs(os.path.dirname(agents.TEAM_FILE), exist_ok=True)
@@ -132,15 +132,15 @@ class Roster(unittest.TestCase):
         self.assertTrue(text.rstrip().endswith("| A (@a) | job | m | w |"))
 
     def test_retitle_and_remove(self):
-        agents.team_add_row("| Researcher (@researcher) | Finds sources | sonnet | `~/x` |")
-        agents.team_add_row("| Writer (@writer) | Drafts | opus | `~/y` |")
-        self.assertEqual(agents.team_retitle("researcher", "Scout | Lead"), 1)
+        agents.team_add_row("| Researcher (@researcher) | Finds sources | small-model | `~/x` |")
+        agents.team_add_row("| Editor (@editor) | Drafts | big-model | `~/y` |")
+        self.assertEqual(agents.team_retitle("researcher", "Analyst | Lead"), 1)
         text = _read(agents.TEAM_FILE)
-        self.assertIn("| Scout / Lead (@researcher) | Finds sources |", text)
+        self.assertIn("| Analyst / Lead (@researcher) | Finds sources |", text)
         self.assertEqual(agents.team_remove_row("researcher"), 1)
         self.assertEqual(agents.team_remove_row("researcher"), 0)
         self.assertNotIn("@researcher", _read(agents.TEAM_FILE))
-        self.assertIn("@writer", _read(agents.TEAM_FILE))
+        self.assertIn("@editor", _read(agents.TEAM_FILE))
 
     def test_missing_roster_is_fine(self):
         self.assertEqual(agents.team_remove_row("ghost"), 0)
@@ -176,12 +176,12 @@ class HandOff(unittest.TestCase):
     def test_lines_stay_together_under_one_heading(self):
         self._write("# Main\n")
         agents.soul_add_handoff("Pricing work goes to @pricing.")
-        agents.soul_add_handoff("Research goes to @scout.")
+        agents.soul_add_handoff("Research goes to @analyst.")
         self.assertEqual(_read(self.soul), "# Main\n\n" + agents.HANDOFF_HEAD
-                         + "\n\n- Pricing work goes to @pricing.\n- Research goes to @scout.\n")
+                         + "\n\n- Pricing work goes to @pricing.\n- Research goes to @analyst.\n")
         agents.soul_remove_handoff("pricing")
-        self.assertEqual(_read(self.soul), "# Main\n\n" + agents.HANDOFF_HEAD + "\n\n- Research goes to @scout.\n")
-        agents.soul_remove_handoff("scout")
+        self.assertEqual(_read(self.soul), "# Main\n\n" + agents.HANDOFF_HEAD + "\n\n- Research goes to @analyst.\n")
+        agents.soul_remove_handoff("analyst")
         self.assertEqual(_read(self.soul), "# Main\n")
 
     def test_text_after_the_section_is_kept(self):
@@ -210,66 +210,66 @@ class HandOff(unittest.TestCase):
 
 class Rename(unittest.TestCase):
     def test_rules_change_tags_paths_and_flags_only(self):
-        rules = agents.rename_rules("scout", "researcher", move_folder=True)
-        text = ("Ask @scout first. Not @scouting, not scout@example.com, not a boy scout.\n"
-                "Folder ~/.hermes/profiles/scout/SOUL.md, run `hermes -p scout chat`, notes in team/scout/knowledge.md\n"
-                "Keep profiles/scout-old and --profile=scout as they are.")
+        rules = agents.rename_rules("analyst", "researcher", move_folder=True)
+        text = ("Ask @analyst first. Not @scouting, not analyst@example.com, not a boy analyst.\n"
+                "Folder ~/.hermes/profiles/analyst/SOUL.md, run `hermes -p analyst chat`, notes in team/analyst/knowledge.md\n"
+                "Keep profiles/analyst-old and --profile=analyst as they are.")
         new, count = agents.apply_rules(text, rules)
         self.assertEqual(count, 5)
-        self.assertIn("Ask @researcher first. Not @scouting, not scout@example.com, not a boy scout.", new)
+        self.assertIn("Ask @researcher first. Not @scouting, not analyst@example.com, not a boy analyst.", new)
         self.assertIn("profiles/researcher/SOUL.md", new)
         self.assertIn("hermes -p researcher chat", new)
         self.assertIn("team/researcher/knowledge.md", new)
-        self.assertIn("profiles/scout-old and --profile=researcher as they are.", new)
+        self.assertIn("profiles/analyst-old and --profile=researcher as they are.", new)
 
     def test_folder_rule_is_off_when_the_folder_stays(self):
-        rules = agents.rename_rules("scout", "researcher", move_folder=False)
-        self.assertEqual(agents.apply_rules("team/scout/knowledge.md", rules), ("team/scout/knowledge.md", 0))
+        rules = agents.rename_rules("analyst", "researcher", move_folder=False)
+        self.assertEqual(agents.apply_rules("team/analyst/knowledge.md", rules), ("team/analyst/knowledge.md", 0))
 
 
 class Rooms(unittest.TestCase):
     def test_names_are_cleaned_and_the_main_agent_has_aliases(self):
-        self.assertEqual(rooms._clean_names(" @Writer, critic ,writer,, Hermes, chief, main "),
-                         ["writer", "critic", "default"])
+        self.assertEqual(rooms._clean_names(" @Editor, reviewer ,editor,, Hermes, chief, main "),
+                         ["editor", "reviewer", "default"])
 
     def test_main_agent_is_added_unless_told_not_to(self):
-        self.assertEqual(rooms._profiles("writer", add_main=True), ["writer", "default"])
-        self.assertEqual(rooms._profiles("writer,critic", add_main=False), ["writer", "critic"])
+        self.assertEqual(rooms._profiles("editor", add_main=True), ["editor", "default"])
+        self.assertEqual(rooms._profiles("editor,reviewer", add_main=False), ["editor", "reviewer"])
 
     def test_room_size_is_enforced_before_anything_is_sent(self):
         with self.assertRaises(SystemExit):
-            rooms._profiles("writer", add_main=False)
+            rooms._profiles("editor", add_main=False)
         with self.assertRaises(SystemExit):
             rooms._profiles("a,b,c,d,e,f,g", add_main=False)
 
     def test_member_shape_matches_the_desktop_app(self):
         self.assertEqual(rooms._member("default")["handle"], "hermes")
-        self.assertEqual(rooms._member("writer"),
-                         {"member_id": "writer", "profile": "writer", "handle": "writer",
-                          "target": {"kind": "local", "profile": "writer"}})
+        self.assertEqual(rooms._member("editor"),
+                         {"member_id": "editor", "profile": "editor", "handle": "editor",
+                          "target": {"kind": "local", "profile": "editor"}})
 
     def test_find_room_by_name_or_id_and_refuse_ambiguous(self):
-        listed = [{"room_id": "1", "name": "Launch"}, {"room_id": "2", "name": "Lab"}, {"room_id": "3", "name": "lab"}]
-        self.assertEqual(rooms._find_room(listed, "launch")["room_id"], "1")
+        listed = [{"room_id": "1", "name": "Alpha"}, {"room_id": "2", "name": "Beta"}, {"room_id": "3", "name": "beta"}]
+        self.assertEqual(rooms._find_room(listed, "alpha")["room_id"], "1")
         self.assertEqual(rooms._find_room(listed, "3")["room_id"], "3")
         with self.assertRaises(SystemExit):
-            rooms._find_room(listed, "Lab")
+            rooms._find_room(listed, "Beta")
         with self.assertRaises(SystemExit):
             rooms._find_room(listed, "Nope")
 
     def test_unknown_agents_are_refused_before_anything_is_sent(self):
         home = tempfile.mkdtemp(dir=_TMP)
-        os.makedirs(os.path.join(home, "profiles", "scout"))
+        os.makedirs(os.path.join(home, "profiles", "analyst"))
         old, rooms.HERMES_DIR = rooms.HERMES_DIR, home
         try:
-            rooms._require_agents(["scout", "default"])
+            rooms._require_agents(["analyst", "default"])
             with self.assertRaises(SystemExit):
-                rooms._require_agents(["scout", "ghost"])
+                rooms._require_agents(["analyst", "ghost"])
         finally:
             rooms.HERMES_DIR = old
 
     def test_rooms_with_members_from_another_machine_are_not_changed(self):
-        here = rooms._member("scout")
+        here = rooms._member("analyst")
         far = {"member_id": "far", "profile": "far", "handle": "far", "target": {"kind": "remote"}}
         self.assertEqual(rooms._remote_members({"members": [here]}), [])
         rooms._require_local_only({"name": "A", "members": [here]})
@@ -326,9 +326,9 @@ class Names(unittest.TestCase):
         self.assertEqual(agents.env_key_names(path), ["A_KEY", "B_KEY"])
 
     def test_agent_name_rule(self):
-        for good in ("writer", "seo-2", "a_b"):
+        for good in ("editor", "seo-2", "a_b"):
             self.assertTrue(agents.NAME_RE.match(good))
-        for bad in ("Writer", "-x", "has space", "", "x" * 65):
+        for bad in ("Editor", "-x", "has space", "", "x" * 65):
             self.assertFalse(agents.NAME_RE.match(bad))
 
 

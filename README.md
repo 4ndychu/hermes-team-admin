@@ -36,7 +36,7 @@ It works wherever your agent can run a terminal command. You can also run the tw
 
 Hermes Agent has group chats where several of your agents work in one room. They can only be managed from the desktop app. There is no `hermes` command for them and no tool your agent can call.
 
-So when you tell your main agent *"make a group chat with the researcher and the writer"*, it has nothing to run. The only route left is screen control: an AI clicking the app's buttons for it. That is slow, and it takes over your display.
+So when you tell your main agent *"make a group chat with the researcher and the editor"*, it has nothing to run. The only route left is screen control: an AI clicking the app's buttons for it. That is slow, and it takes over your display.
 
 Other people have hit the same wall:
 
@@ -79,11 +79,11 @@ Talk to your main agent the way you would talk to a person:
 
 | You say | What happens |
 |---|---|
-| "Make a group chat called Launch with the researcher and the writer." | The room is created with those two and your main agent. |
-| "Add the critic to Launch. Take the writer out." | The roster is replaced with the new list. |
-| "Rename Launch to Launch Room and take yourself out of it." | Renamed; the main agent leaves; history is kept. |
-| "Build an agent from `~/notes/pricing` and add it to Launch Room." | It reads the folder, writes the agent's SOUL and a facts-only knowledge file, tests it with a question, adds it to the room. |
-| "Rename the researcher agent to scout." | Renamed in every room, note, memory file and routine that mentions it. |
+| "Make a group chat called Sprint with the researcher and the editor." | The room is created with those two and your main agent. |
+| "Add the reviewer to Sprint. Take the editor out." | The roster is replaced with the new list. |
+| "Rename Sprint to Sprint Room and take yourself out of it." | Renamed; the main agent leaves; history is kept. |
+| "Build an agent from `~/notes/pricing` and add it to Sprint Room." | It reads the folder, writes the agent's SOUL and a facts-only knowledge file, tests it with a question, adds it to the room. |
+| "Rename the researcher agent to analyst." | Renamed in every room, note, memory file and routine that mentions it. |
 | "Delete the intern agent." | Backed up, taken out of its rooms, deleted. |
 
 ### Command reference

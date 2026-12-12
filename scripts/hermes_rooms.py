@@ -12,8 +12,8 @@ Usage:
   hermes_rooms.py doctor
   hermes_rooms.py list [--json]
   hermes_rooms.py show "<room name or id>" [--json]
-  hermes_rooms.py create "<name>" --members researcher,writer
-  hermes_rooms.py set-members "<room name or id>" --members researcher,critic
+  hermes_rooms.py create "<name>" --members researcher,editor
+  hermes_rooms.py set-members "<room name or id>" --members researcher,reviewer
   hermes_rooms.py leave "<room name or id>"
   hermes_rooms.py rename "<room name or id>" "<new name>"
   hermes_rooms.py settings "<room name or id>" [--purpose TEXT] [--notes TEXT | --notes-file FILE]
@@ -537,7 +537,7 @@ def main() -> None:
     p_show.add_argument("--json", action="store_true", help="print the gateway's raw answer")
     p_create = sub.add_parser("create", help="make a new room")
     p_create.add_argument("name")
-    p_create.add_argument("--members", required=True, help="agents, comma-separated (e.g. researcher,writer)")
+    p_create.add_argument("--members", required=True, help="agents, comma-separated (e.g. researcher,editor)")
     p_create.add_argument("--no-main", "--no-hermes", dest="no_hermes", action="store_true",
                           help="do not add the main agent automatically")
     p_set = sub.add_parser("set-members", help="replace a room's members")

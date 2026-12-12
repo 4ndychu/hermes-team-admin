@@ -40,8 +40,8 @@ Run `rooms doctor` the first time you use this skill, and after a Hermes update.
 | Job | Command |
 |---|---|
 | List group chats / one with its settings | `rooms list`, `rooms show "<room>"` |
-| Make a group chat | `rooms create "<name>" --members researcher,writer` |
-| Change who is in one (give the full new list) | `rooms set-members "<room>" --members researcher,critic` |
+| Make a group chat | `rooms create "<name>" --members researcher,editor` |
+| Change who is in one (give the full new list) | `rooms set-members "<room>" --members researcher,reviewer` |
 | Take the main agent out of one | `rooms leave "<room>"` |
 | Rename one | `rooms rename "<room>" "<new name>"` |
 | Purpose, shared notes, who answers | `rooms settings "<room>" [--purpose TEXT] [--notes TEXT \| --notes-file FILE] [--routing everyone\|lead\|auto] [--lead AGENT]` |
