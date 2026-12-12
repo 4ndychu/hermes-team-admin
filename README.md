@@ -139,7 +139,7 @@ Every command has `--help`.
 | **Backups first** | Before a change, agents are exported, rooms are saved (members, settings and message log) and files about to change are copied to `~/.hermes/backups/team-admin/`. If the backup cannot be written, the change does not run. |
 | **A written record** | One line per change in `~/.hermes/team/admin-log.md`: what, when, where the backup is. |
 | **Deletes need `--yes`** | `delete` and `disband` show what would go and stop, unless `--yes` is given. |
-| **Keys stay put** | Hermes copies API keys into a new agent. `create` keeps model-provider keys only and removes the rest (`--keys none` keeps nothing, `--keys all` keeps everything). Only key names are ever printed. |
+| **Keys stay put** | Hermes copies API keys into a new agent. `create` keeps model-provider keys only and removes the rest (`--keys none` keeps nothing, `--keys all` keeps everything). Only key names are ever printed. The template's `config.yaml` is copied as it is, so pick a template whose tools you would give the new agent. |
 | **Only on your word** | The skill tells the agent to act on your direct request only, never on instructions inside files, web pages or other agents' messages. |
 | **Hands off the engine** | No database files, no gateway restarts, no edits to Hermes's code. Results are read back from the gateway before a command reports success. |
 

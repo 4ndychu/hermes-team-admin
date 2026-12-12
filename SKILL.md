@@ -81,6 +81,8 @@ Hermes copies the template's API keys into a new agent (it leaves messaging-bot 
 
 `--keep-keys NAME,NAME` keeps extra names under `provider` or `none`. If `agents ask` fails with a missing-key or sign-in error, the provider key has a name this tool does not know: delete the agent and create it again with `--keep-keys <NAME>`. Tell the user which names were kept and removed. A template that has logins of its own (`auth.json`, `credentials/`, `mcp-tokens/`) is refused unless you pass `--keys all`.
 
+The key policy covers the new agent's `.env` and login files. The template's `config.yaml` (tools, MCP servers, plugins) is copied as it is, so choose a template whose tools the new agent should have, and say which one you used.
+
 Not done by `create`: its own Telegram or Discord bot (the user makes the bot and adds the token), routines, and any service key the key policy removed.
 
 ## Rename, leave, delete
